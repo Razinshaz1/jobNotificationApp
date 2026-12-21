@@ -42,6 +42,16 @@
   --color-warning-tint: rgba(127, 90, 28, 0.08);
   --color-warning-border: rgba(127, 90, 28, 0.34);
 
+  /* Semantic Status: Applied (muted slate blue, 7.73:1 on #F7F6F3) */
+  --color-applied: #2E5266;
+  --color-applied-tint: rgba(46, 82, 102, 0.09);
+  --color-applied-border: rgba(46, 82, 102, 0.36);
+
+  /* Semantic Status: Rejected (shares #8B0000 hue, muted tint/border) */
+  --color-rejected: var(--color-accent);
+  --color-rejected-tint: rgba(139, 0, 0, 0.08);
+  --color-rejected-border: rgba(139, 0, 0, 0.34);
+
   /* Semantic Error (neutral ink treatment so #8B0000 stays primary-action-only) */
   --color-error: var(--color-ink);
   --color-error-tint: rgba(17, 17, 17, 0.04);

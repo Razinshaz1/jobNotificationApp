@@ -28,6 +28,7 @@
     mode: '',
     experience: '',
     source: '',
+    status: '',
     sort: 'latest',
     aboveThresholdOnly: false
   };
@@ -140,6 +141,44 @@
     });
   }
 
+  function getJobStatus(jobId) {
+    return window.JobStatus ? window.JobStatus.getStatus(jobId) : 'Not Applied';
+  }
+
+  function renderStatusBadge(status) {
+    var cls = window.JobStatus ? window.JobStatus.getBadgeClass(status) : 'badge--neutral';
+    return '<span class="badge ' + cls + '" data-status-badge>' + escapeHtml(status) + '</span>';
+  }
+
+  function renderStatusGroup(jobId, activeStatus) {
+    var statuses = window.JobStatus
+      ? window.JobStatus.VALID_STATUSES
+      : ['Not Applied', 'Applied', 'Rejected', 'Selected'];
+
+    return (
+      '<div class="status-group" role="group" aria-label="Application status">' +
+        statuses.map(function (st) {
+          var isActive = st === activeStatus;
+          var activeCls = isActive && window.JobStatus
+            ? ' ' + window.JobStatus.getButtonStateClass(st)
+            : '';
+          return (
+            '<button' +
+              ' type="button"' +
+              ' class="status-btn' + activeCls + '"' +
+              ' data-action="status"' +
+              ' data-job-id="' + escapeHtml(jobId) + '"' +
+              ' data-status="' + escapeHtml(st) + '"' +
+              ' aria-pressed="' + (isActive ? 'true' : 'false') + '"' +
+            '>' +
+              escapeHtml(st) +
+            '</button>'
+          );
+        }).join('') +
+      '</div>'
+    );
+  }
+
   function filterAndSortEntries() {
     var kw = filterState.keyword.trim().toLowerCase();
     var minScore = currentPrefs ? currentPrefs.minMatchScore : 0;
@@ -154,6 +193,7 @@
       if (filterState.mode && job.mode !== filterState.mode) return false;
       if (filterState.experience && job.experience !== filterState.experience) return false;
       if (filterState.source && job.source !== filterState.source) return false;
+      if (filterState.status && getJobStatus(job.id) !== filterState.status) return false;
       if (applyThreshold && entry.score < minScore) return false;
       return true;
     });
@@ -194,6 +234,7 @@
   function renderJobCard(entry) {
     var job = entry.job;
     var saved = isJobSaved(job.id);
+    var status = getJobStatus(job.id);
     var saveLabel = saved ? 'Saved' : 'Save';
     var saveClass = saved ? 'btn btn--secondary btn--sm btn--saved' : 'btn btn--secondary btn--sm';
 
@@ -205,6 +246,7 @@
             '<p class="job-card__company">' + escapeHtml(job.company) + '</p>' +
           '</div>' +
           '<div class="job-card__badges">' +
+            renderStatusBadge(status) +
             renderMatchBadge(entry.score) +
             '<span class="badge badge--neutral">' + escapeHtml(job.source) + '</span>' +
           '</div>' +
@@ -224,6 +266,11 @@
             '<span class="job-card__meta-value">' + escapeHtml(job.salaryRange) + '</span>' +
           '</li>' +
         '</ul>' +
+
+        '<div class="job-card__status-row">' +
+          '<span class="job-card__meta-label">Status</span>' +
+          renderStatusGroup(job.id, status) +
+        '</div>' +
 
         '<footer class="job-card__footer">' +
           '<span class="job-card__posted">' + escapeHtml(formatPosted(job.postedDaysAgo)) + '</span>' +
@@ -253,6 +300,7 @@
       filterState.mode ||
       filterState.experience ||
       filterState.source ||
+      filterState.status ||
       filterState.aboveThresholdOnly ||
       filterState.sort !== 'latest'
     );
@@ -287,6 +335,10 @@
           '<h3 class="modal-dialog__section-label">Skills</h3>' +
           '<ul class="skill-list" id="modal-job-skills"></ul>' +
         '</section>' +
+        '<section class="modal-dialog__section">' +
+          '<h3 class="modal-dialog__section-label">Application Status</h3>' +
+          '<div id="modal-job-status-group"></div>' +
+        '</section>' +
         '<footer class="modal-dialog__footer">' +
           '<span class="job-card__posted" id="modal-job-posted"></span>' +
           '<div class="job-card__actions">' +
@@ -309,6 +361,12 @@
       var saved = toggleSaveJob(modalCurrentJobId);
       syncModalSaveButton(saved);
       syncCardSaveState(modalCurrentJobId, saved);
+    });
+
+    document.getElementById('modal-job-status-group').addEventListener('click', function (event) {
+      var btn = event.target.closest('button[data-action="status"][data-status]');
+      if (!btn || !modalCurrentJobId) return;
+      handleStatusChange(modalCurrentJobId, btn.getAttribute('data-status'));
     });
 
     document.addEventListener('keydown', function (event) {
@@ -355,8 +413,12 @@
         '<span class="job-card__meta-label">Salary</span>' +
         '<span class="job-card__meta-value">' + escapeHtml(job.salaryRange) + '</span>' +
       '</div>' +
+      renderStatusBadge(getJobStatus(job.id)) +
       renderMatchBadge(entry.score) +
       '<span class="badge badge--neutral">' + escapeHtml(job.source) + '</span>';
+
+    document.getElementById('modal-job-status-group').innerHTML =
+      renderStatusGroup(job.id, getJobStatus(job.id));
 
     document.getElementById('modal-job-skills').innerHTML = job.skills
       .map(function (skill) {
@@ -406,6 +468,61 @@
     });
   }
 
+  function syncCardStatusState(jobId, status) {
+    var statusApi = window.JobStatus;
+    var badgeCls = statusApi ? statusApi.getBadgeClass(status) : 'badge--neutral';
+
+    var cards = document.querySelectorAll('.job-card[data-job-id="' + jobId + '"]');
+    cards.forEach(function (card) {
+      var badge = card.querySelector('[data-status-badge]');
+      if (badge) {
+        badge.className = 'badge ' + badgeCls;
+        badge.textContent = status;
+      }
+      var btns = card.querySelectorAll('button[data-action="status"]');
+      btns.forEach(function (btn) {
+        var btnStatus = btn.getAttribute('data-status');
+        var isActive = btnStatus === status;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        btn.className = 'status-btn' + (isActive && statusApi ? ' ' + statusApi.getButtonStateClass(btnStatus) : '');
+      });
+    });
+
+    if (modalCurrentJobId === jobId) {
+      var modalMetaBadge = document.querySelector('#modal-job-meta [data-status-badge]');
+      if (modalMetaBadge) {
+        modalMetaBadge.className = 'badge ' + badgeCls;
+        modalMetaBadge.textContent = status;
+      }
+      var modalGroup = document.getElementById('modal-job-status-group');
+      if (modalGroup) {
+        modalGroup.innerHTML = renderStatusGroup(jobId, status);
+      }
+    }
+  }
+
+  function handleStatusChange(jobId, nextStatus) {
+    var job = JOBS_BY_ID[jobId];
+    if (!job || !window.JobStatus) return;
+
+    var result = window.JobStatus.setStatus(job, nextStatus);
+    if (!result.changed) return;
+
+    var dashboardResults = document.getElementById('dashboard-jobs-results');
+    if (dashboardResults && filterState.status) {
+      updateDashboardResults();
+      if (modalCurrentJobId === jobId) {
+        syncCardStatusState(jobId, result.status);
+      }
+    } else {
+      syncCardStatusState(jobId, result.status);
+    }
+
+    if (window.JobStatus.TOAST_STATUSES[result.status]) {
+      window.JobStatus.showToast(result.status);
+    }
+  }
+
   function bindCardActions(container) {
     if (!container) return;
     container.addEventListener('click', function (event) {
@@ -422,6 +539,8 @@
         if (modalCurrentJobId === jobId) {
           syncModalSaveButton(saved);
         }
+      } else if (action === 'status') {
+        handleStatusChange(jobId, button.getAttribute('data-status'));
       }
     });
   }
@@ -469,6 +588,9 @@
     var modes = ['Remote', 'Hybrid', 'Onsite'];
     var experiences = ['Fresher', '0-1', '1-3', '3-5'];
     var sources = ['LinkedIn', 'Naukri', 'Indeed'];
+    var statuses = window.JobStatus
+      ? window.JobStatus.VALID_STATUSES
+      : ['Not Applied', 'Applied', 'Rejected', 'Selected'];
     var prefsSet = Boolean(currentPrefs);
     var threshold = prefsSet ? currentPrefs.minMatchScore : 40;
 
@@ -496,7 +618,7 @@
 
         '<section class="filter-bar" aria-label="Filter jobs">' +
           '<div class="filter-bar__grid">' +
-            '<div class="field">' +
+            '<div class="field filter-bar__search">' +
               '<label class="field__label" for="filter-keyword">Search</label>' +
               '<input class="input" id="filter-keyword" type="search" placeholder="Title or company" value="' + escapeHtml(filterState.keyword) + '">' +
             '</div>' +
@@ -533,6 +655,15 @@
               '<div class="select-wrapper">' +
                 '<select class="select" id="filter-source">' +
                   buildSelectOptions(sources, filterState.source, 'All sources') +
+                '</select>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="field">' +
+              '<label class="field__label" for="filter-status">Status</label>' +
+              '<div class="select-wrapper">' +
+                '<select class="select" id="filter-status">' +
+                  buildSelectOptions(statuses, filterState.status, 'All') +
                 '</select>' +
               '</div>' +
             '</div>' +
@@ -582,6 +713,7 @@
     var modeSelect = document.getElementById('filter-mode');
     var expSelect = document.getElementById('filter-experience');
     var srcSelect = document.getElementById('filter-source');
+    var statusSelect = document.getElementById('filter-status');
     var sortSelect = document.getElementById('filter-sort');
     var thresholdToggle = document.getElementById('filter-threshold-toggle');
     var resetBtn = document.getElementById('filter-reset-btn');
@@ -607,6 +739,10 @@
       filterState.source = srcSelect.value;
       updateDashboardResults();
     });
+    statusSelect.addEventListener('change', function () {
+      filterState.status = statusSelect.value;
+      updateDashboardResults();
+    });
     sortSelect.addEventListener('change', function () {
       filterState.sort = sortSelect.value;
       updateDashboardResults();
@@ -621,6 +757,7 @@
       filterState.mode = '';
       filterState.experience = '';
       filterState.source = '';
+      filterState.status = '';
       filterState.sort = 'latest';
       filterState.aboveThresholdOnly = false;
       kwInput.value = '';
@@ -628,6 +765,7 @@
       modeSelect.value = '';
       expSelect.value = '';
       srcSelect.value = '';
+      statusSelect.value = '';
       sortSelect.value = 'latest';
       thresholdToggle.checked = false;
       updateDashboardResults();

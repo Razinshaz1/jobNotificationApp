@@ -203,6 +203,110 @@
   margin: 0;
 }
 
+/* Recent Status Updates section */
+.updates-card {
+  width: 100%;
+  max-width: var(--measure-text);
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  border: var(--border-default);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.updates-card__header {
+  padding-bottom: var(--space-2);
+  border-bottom: var(--border-default);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.updates-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.updates-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.updates-item {
+  margin: 0;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.updates-item:first-child {
+  padding-top: 0;
+}
+
+.updates-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.updates-item__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.updates-item__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.updates-item__company {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+.updates-item__aside {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.updates-item__date {
+  font-size: var(--text-xs);
+  color: var(--color-ink-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.updates-empty {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  max-width: var(--measure-text);
+  margin: 0;
+}
+
 @media (max-width: 640px) {
   .digest-card {
     padding: var(--space-3);

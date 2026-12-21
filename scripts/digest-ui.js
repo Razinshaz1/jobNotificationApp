@@ -248,6 +248,46 @@
     });
   }
 
+  function renderRecentStatusUpdates() {
+    var statusApi = window.JobStatus;
+    var updates = statusApi ? statusApi.readUpdates() : [];
+    var contentHtml;
+
+    if (updates.length === 0) {
+      contentHtml =
+        '<p class="updates-empty">No status updates recorded yet. Change a job status on the Dashboard or Saved page to see activity here.</p>';
+    } else {
+      contentHtml =
+        '<ul class="updates-list">' +
+          updates.slice(0, 20).map(function (item) {
+            var badgeCls = statusApi ? statusApi.getBadgeClass(item.status) : 'badge--neutral';
+            var dateText = statusApi ? statusApi.formatChangedDate(item.changedAt) : item.changedAt;
+            return (
+              '<li class="updates-item">' +
+                '<div class="updates-item__main">' +
+                  '<h3 class="updates-item__title">' + escapeHtml(item.title) + '</h3>' +
+                  '<p class="updates-item__company">' + escapeHtml(item.company) + '</p>' +
+                '</div>' +
+                '<div class="updates-item__aside">' +
+                  '<span class="badge ' + badgeCls + '">' + escapeHtml(item.status) + '</span>' +
+                  '<span class="updates-item__date">' + escapeHtml(dateText) + '</span>' +
+                '</div>' +
+              '</li>'
+            );
+          }).join('') +
+        '</ul>';
+    }
+
+    return (
+      '<section class="updates-card" aria-label="Recent status updates">' +
+        '<header class="updates-card__header">' +
+          '<h2 class="updates-card__title">Recent Status Updates</h2>' +
+        '</header>' +
+        contentHtml +
+      '</section>'
+    );
+  }
+
   function mountDigest(outlet) {
     var matcher = window.JobMatcher;
     var jobs = Array.isArray(window.JOBS_DATA) ? window.JOBS_DATA : [];
@@ -263,6 +303,7 @@
           '<p class="digest-demo-note">' + escapeHtml(DEMO_NOTE) + '</p>' +
         '</header>' +
         '<div id="digest-body"></div>' +
+        renderRecentStatusUpdates() +
       '</div>';
 
     var bodyEl = document.getElementById('digest-body');
