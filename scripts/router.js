@@ -63,76 +63,10 @@
     },
     '/settings': {
       title: 'Settings — ' + APP_NAME,
-      render: function () {
-        return (
-          '<div class="page-shell">' +
-            '<header class="page-header">' +
-              '<h1 class="page-header__title">Settings</h1>' +
-              '<p class="page-header__subtext">Placeholder fields for future tracking preferences. No values are saved in this step.</p>' +
-            '</header>' +
-            '<section class="card card--spacious" aria-label="Preference placeholders">' +
-              '<form class="settings-form" onsubmit="return false;">' +
-                '<div class="field">' +
-                  '<label class="field__label" for="pref-role-keywords">Role keywords</label>' +
-                  '<input' +
-                    ' class="input"' +
-                    ' id="pref-role-keywords"' +
-                    ' type="text"' +
-                    ' placeholder="e.g., Frontend Engineer, Product Designer, Backend Developer"' +
-                  '>' +
-                  '<span class="field__hint">Separate multiple titles or keywords with commas.</span>' +
-                '</div>' +
-
-                '<div class="field">' +
-                  '<label class="field__label" for="pref-locations">Preferred locations</label>' +
-                  '<input' +
-                    ' class="input"' +
-                    ' id="pref-locations"' +
-                    ' type="text"' +
-                    ' placeholder="e.g., Bengaluru, Mumbai, London"' +
-                  '>' +
-                  '<span class="field__hint">List one or more cities or regions.</span>' +
-                '</div>' +
-
-                '<fieldset class="mode-group">' +
-                  '<legend class="field__label">Mode</legend>' +
-                  '<div class="mode-group__options">' +
-                    '<label class="mode-option">' +
-                      '<input class="mode-option__input" type="radio" name="work-mode" value="remote">' +
-                      '<span>Remote</span>' +
-                    '</label>' +
-                    '<label class="mode-option">' +
-                      '<input class="mode-option__input" type="radio" name="work-mode" value="hybrid">' +
-                      '<span>Hybrid</span>' +
-                    '</label>' +
-                    '<label class="mode-option">' +
-                      '<input class="mode-option__input" type="radio" name="work-mode" value="onsite">' +
-                      '<span>Onsite</span>' +
-                    '</label>' +
-                  '</div>' +
-                '</fieldset>' +
-
-                '<div class="field">' +
-                  '<label class="field__label" for="pref-experience">Experience level</label>' +
-                  '<div class="select-wrapper">' +
-                    '<select class="select" id="pref-experience">' +
-                      '<option value="" selected>Select experience level</option>' +
-                      '<option value="entry">Entry / Fresher</option>' +
-                      '<option value="0-2">0–2 years</option>' +
-                      '<option value="2-5">2–5 years</option>' +
-                      '<option value="5-plus">5+ years</option>' +
-                      '<option value="lead">Lead / Principal</option>' +
-                    '</select>' +
-                  '</div>' +
-                '</div>' +
-
-                '<div class="card__footer">' +
-                  '<p class="settings-note">UI placeholder only &mdash; preference saving will be added in a later step.</p>' +
-                '</div>' +
-              '</form>' +
-            '</section>' +
-          '</div>'
-        );
+      mount: function (outlet) {
+        if (window.SettingsUI && typeof window.SettingsUI.mountSettings === 'function') {
+          window.SettingsUI.mountSettings(outlet);
+        }
       }
     },
     '/proof': {

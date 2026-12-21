@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Job Notification Tracker — Job Rendering, Basic Filtering, Save & Modal
+   Job Notification Tracker — Job Rendering, Match Badges, Filter & Modal
    ==========================================================================
-   Scope: Rendering local dataset, basic filtering/sorting, localStorage save
-   persistence, and job detail modal only.
-   No preference matching, no scoring, no digest logic, no backend.
+   Scope: Local dataset rendering, AND filter combination, Latest / Match Score
+   / Salary sorting, localStorage save persistence, and job detail modal.
+   No digest logic, no backend.
    ========================================================================== */
 
 (function () {
@@ -17,13 +17,19 @@
     JOBS_BY_ID[job.id] = job;
   });
 
+  /* Cached scoring records (computed once per preferences snapshot) */
+  var currentPrefs = null;
+  var scoredById = Object.create(null);
+  var cachedEntries = [];
+
   var filterState = {
     keyword: '',
     location: '',
     mode: '',
     experience: '',
     source: '',
-    sort: 'latest'
+    sort: 'latest',
+    aboveThresholdOnly: false
   };
 
   var modalLastTrigger = null;
@@ -44,6 +50,40 @@
     return days + ' days ago';
   }
 
+  function refreshScoreCache() {
+    var matcher = window.JobMatcher;
+    currentPrefs = matcher ? matcher.loadPreferences() : null;
+    scoredById = Object.create(null);
+
+    cachedEntries = JOBS.map(function (job) {
+      var score = currentPrefs && matcher
+        ? matcher.computeMatchScore(job, currentPrefs)
+        : 0;
+      var salaryValue = matcher
+        ? matcher.extractAnnualSalary(job.salaryRange)
+        : 0;
+      var entry = {
+        job: job,
+        score: score,
+        salaryValue: salaryValue,
+        titleLower: job.title.toLowerCase(),
+        companyLower: job.company.toLowerCase()
+      };
+      scoredById[job.id] = entry;
+      return entry;
+    });
+  }
+
+  function renderMatchBadge(score) {
+    if (!currentPrefs || !window.JobMatcher) return '';
+    var band = window.JobMatcher.getScoreBand(score);
+    return (
+      '<span class="badge ' + band + '" title="Deterministic match score">' +
+        score + '% match' +
+      '</span>'
+    );
+  }
+
   function readSavedIds() {
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
@@ -62,7 +102,7 @@
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
     } catch (err) {
-      /* Storage unavailable; keep silent without breaking UI */
+      /* Storage unavailable; keep UI functional */
     }
   }
 
@@ -100,41 +140,59 @@
     });
   }
 
-  function filterAndSortJobs() {
+  function filterAndSortEntries() {
     var kw = filterState.keyword.trim().toLowerCase();
+    var minScore = currentPrefs ? currentPrefs.minMatchScore : 0;
+    var applyThreshold = Boolean(currentPrefs && filterState.aboveThresholdOnly);
 
-    var filtered = JOBS.filter(function (job) {
-      if (kw) {
-        var inTitle = job.title.toLowerCase().indexOf(kw) !== -1;
-        var inCompany = job.company.toLowerCase().indexOf(kw) !== -1;
-        if (!inTitle && !inCompany) return false;
+    var filtered = cachedEntries.filter(function (entry) {
+      var job = entry.job;
+      if (kw && entry.titleLower.indexOf(kw) === -1 && entry.companyLower.indexOf(kw) === -1) {
+        return false;
       }
       if (filterState.location && job.location !== filterState.location) return false;
       if (filterState.mode && job.mode !== filterState.mode) return false;
       if (filterState.experience && job.experience !== filterState.experience) return false;
       if (filterState.source && job.source !== filterState.source) return false;
+      if (applyThreshold && entry.score < minScore) return false;
       return true;
     });
 
     filtered.sort(function (a, b) {
+      if (filterState.sort === 'match') {
+        if (b.score !== a.score) return b.score - a.score;
+        if (a.job.postedDaysAgo !== b.job.postedDaysAgo) {
+          return a.job.postedDaysAgo - b.job.postedDaysAgo;
+        }
+        return a.job.company.localeCompare(b.job.company);
+      }
+      if (filterState.sort === 'salary') {
+        if (b.salaryValue !== a.salaryValue) return b.salaryValue - a.salaryValue;
+        return a.job.postedDaysAgo - b.job.postedDaysAgo;
+      }
       if (filterState.sort === 'oldest') {
-        if (b.postedDaysAgo !== a.postedDaysAgo) return b.postedDaysAgo - a.postedDaysAgo;
-        return a.company.localeCompare(b.company);
+        if (b.job.postedDaysAgo !== a.job.postedDaysAgo) {
+          return b.job.postedDaysAgo - a.job.postedDaysAgo;
+        }
+        return a.job.company.localeCompare(b.job.company);
       }
       if (filterState.sort === 'company') {
-        var cmp = a.company.localeCompare(b.company);
+        var cmp = a.job.company.localeCompare(b.job.company);
         if (cmp !== 0) return cmp;
-        return a.postedDaysAgo - b.postedDaysAgo;
+        return a.job.postedDaysAgo - b.job.postedDaysAgo;
       }
       /* Default: Latest first */
-      if (a.postedDaysAgo !== b.postedDaysAgo) return a.postedDaysAgo - b.postedDaysAgo;
-      return a.company.localeCompare(b.company);
+      if (a.job.postedDaysAgo !== b.job.postedDaysAgo) {
+        return a.job.postedDaysAgo - b.job.postedDaysAgo;
+      }
+      return a.job.company.localeCompare(b.job.company);
     });
 
     return filtered;
   }
 
-  function renderJobCard(job) {
+  function renderJobCard(entry) {
+    var job = entry.job;
     var saved = isJobSaved(job.id);
     var saveLabel = saved ? 'Saved' : 'Save';
     var saveClass = saved ? 'btn btn--secondary btn--sm btn--saved' : 'btn btn--secondary btn--sm';
@@ -146,7 +204,10 @@
             '<h2 class="job-card__title">' + escapeHtml(job.title) + '</h2>' +
             '<p class="job-card__company">' + escapeHtml(job.company) + '</p>' +
           '</div>' +
-          '<span class="badge badge--neutral">' + escapeHtml(job.source) + '</span>' +
+          '<div class="job-card__badges">' +
+            renderMatchBadge(entry.score) +
+            '<span class="badge badge--neutral">' + escapeHtml(job.source) + '</span>' +
+          '</div>' +
         '</header>' +
 
         '<ul class="job-card__meta" aria-label="Role details">' +
@@ -192,6 +253,7 @@
       filterState.mode ||
       filterState.experience ||
       filterState.source ||
+      filterState.aboveThresholdOnly ||
       filterState.sort !== 'latest'
     );
   }
@@ -267,8 +329,9 @@
   }
 
   function openModal(jobId, triggerEl) {
-    var job = JOBS_BY_ID[jobId];
-    if (!job) return;
+    var entry = scoredById[jobId];
+    if (!entry) return;
+    var job = entry.job;
 
     var backdrop = ensureModal();
     modalLastTrigger = triggerEl || document.activeElement;
@@ -292,6 +355,7 @@
         '<span class="job-card__meta-label">Salary</span>' +
         '<span class="job-card__meta-value">' + escapeHtml(job.salaryRange) + '</span>' +
       '</div>' +
+      renderMatchBadge(entry.score) +
       '<span class="badge badge--neutral">' + escapeHtml(job.source) + '</span>';
 
     document.getElementById('modal-job-skills').innerHTML = job.skills
@@ -320,7 +384,7 @@
     modalLastTrigger = null;
   }
 
-  /* Synchronize DOM save buttons (and remove unsaved card if on /saved) */
+  /* Synchronize save button state in place without full list re-render */
   function syncCardSaveState(jobId, saved) {
     var savedView = document.getElementById('saved-jobs-grid');
     if (savedView && !saved) {
@@ -342,7 +406,6 @@
     });
   }
 
-  /* Delegate card View / Save button clicks */
   function bindCardActions(container) {
     if (!container) return;
     container.addEventListener('click', function (event) {
@@ -373,7 +436,7 @@
     var resetBtn = document.getElementById('filter-reset-btn');
     if (!container) return;
 
-    var results = filterAndSortJobs();
+    var results = filterAndSortEntries();
     var countText = results.length === 1 ? '1 job' : results.length + ' jobs';
 
     if (countEl) countEl.textContent = countText;
@@ -386,9 +449,9 @@
 
     if (results.length === 0) {
       container.innerHTML =
-        '<section class="state-empty" aria-label="No search results">' +
-          '<h2 class="state-empty__title">No jobs match your search.</h2>' +
-          '<p class="state-empty__body">Try adjusting your keyword or clearing one of the active filters to view available roles.</p>' +
+        '<section class="state-empty" aria-label="No matching roles">' +
+          '<h2 class="state-empty__title">No roles match your criteria. Adjust filters or lower threshold.</h2>' +
+          '<p class="state-empty__body">Broaden your keyword, clear one of the dropdown filters, or adjust your minimum match score in Settings.</p>' +
         '</section>';
       return;
     }
@@ -400,10 +463,24 @@
   }
 
   function mountDashboard(outlet) {
+    refreshScoreCache();
+
     var locations = getUniqueSorted('location');
     var modes = ['Remote', 'Hybrid', 'Onsite'];
     var experiences = ['Fresher', '0-1', '1-3', '3-5'];
     var sources = ['LinkedIn', 'Naukri', 'Indeed'];
+    var prefsSet = Boolean(currentPrefs);
+    var threshold = prefsSet ? currentPrefs.minMatchScore : 40;
+
+    var bannerHtml = prefsSet
+      ? ''
+      : '<div class="callout match-banner" role="status">' +
+          '<div class="match-banner__content">' +
+            '<p class="callout__title">Set your preferences to activate intelligent matching.</p>' +
+            '<p class="callout__body">Add role keywords, preferred cities, work mode, experience level, and skills to score every listing deterministically.</p>' +
+          '</div>' +
+          '<a href="/settings" class="btn btn--secondary btn--sm" data-route-link>Configure Preferences</a>' +
+        '</div>';
 
     outlet.innerHTML =
       '<div class="page-shell page-shell--wide">' +
@@ -414,6 +491,8 @@
           '</div>' +
           '<p class="page-header__subtext">Browse current roles across Indian tech companies and startups. Save roles to review later or open the listing directly.</p>' +
         '</header>' +
+
+        bannerHtml +
 
         '<section class="filter-bar" aria-label="Filter jobs">' +
           '<div class="filter-bar__grid">' +
@@ -463,6 +542,8 @@
               '<div class="select-wrapper">' +
                 '<select class="select" id="filter-sort">' +
                   '<option value="latest"' + (filterState.sort === 'latest' ? ' selected' : '') + '>Latest</option>' +
+                  '<option value="match"' + (filterState.sort === 'match' ? ' selected' : '') + '>Match Score</option>' +
+                  '<option value="salary"' + (filterState.sort === 'salary' ? ' selected' : '') + '>Salary</option>' +
                   '<option value="oldest"' + (filterState.sort === 'oldest' ? ' selected' : '') + '>Oldest</option>' +
                   '<option value="company"' + (filterState.sort === 'company' ? ' selected' : '') + '>Company (A–Z)</option>' +
                 '</select>' +
@@ -471,8 +552,25 @@
           '</div>' +
 
           '<div class="filter-bar__footer">' +
-            '<p class="filter-bar__status" id="filter-bar-status"></p>' +
-            '<button type="button" class="btn btn--ghost btn--sm" id="filter-reset-btn"' + (hasActiveFilters() ? '' : ' hidden') + '>Clear filters</button>' +
+            '<div class="toggle-row">' +
+              '<label class="checkbox' + (prefsSet ? '' : ' checkbox--disabled') + '">' +
+                '<input' +
+                  ' type="checkbox"' +
+                  ' class="checkbox__input"' +
+                  ' id="filter-threshold-toggle"' +
+                  (prefsSet && filterState.aboveThresholdOnly ? ' checked' : '') +
+                  (prefsSet ? '' : ' disabled') +
+                '>' +
+                '<span class="checkbox__label">Show only jobs above my threshold</span>' +
+              '</label>' +
+              (prefsSet
+                ? '<span class="toggle-row__meta">(&ge; ' + threshold + '%)</span>'
+                : '') +
+            '</div>' +
+            '<div class="toggle-row">' +
+              '<p class="filter-bar__status" id="filter-bar-status"></p>' +
+              '<button type="button" class="btn btn--ghost btn--sm" id="filter-reset-btn"' + (hasActiveFilters() ? '' : ' hidden') + '>Clear filters</button>' +
+            '</div>' +
           '</div>' +
         '</section>' +
 
@@ -485,6 +583,7 @@
     var expSelect = document.getElementById('filter-experience');
     var srcSelect = document.getElementById('filter-source');
     var sortSelect = document.getElementById('filter-sort');
+    var thresholdToggle = document.getElementById('filter-threshold-toggle');
     var resetBtn = document.getElementById('filter-reset-btn');
     var resultsEl = document.getElementById('dashboard-jobs-results');
 
@@ -512,6 +611,10 @@
       filterState.sort = sortSelect.value;
       updateDashboardResults();
     });
+    thresholdToggle.addEventListener('change', function () {
+      filterState.aboveThresholdOnly = thresholdToggle.checked;
+      updateDashboardResults();
+    });
     resetBtn.addEventListener('click', function () {
       filterState.keyword = '';
       filterState.location = '';
@@ -519,12 +622,14 @@
       filterState.experience = '';
       filterState.source = '';
       filterState.sort = 'latest';
+      filterState.aboveThresholdOnly = false;
       kwInput.value = '';
       locSelect.value = '';
       modeSelect.value = '';
       expSelect.value = '';
       srcSelect.value = '';
       sortSelect.value = 'latest';
+      thresholdToggle.checked = false;
       updateDashboardResults();
     });
 
@@ -554,9 +659,11 @@
   }
 
   function mountSaved(outlet) {
+    refreshScoreCache();
+
     var savedIds = readSavedIds();
-    var savedJobs = savedIds
-      .map(function (id) { return JOBS_BY_ID[id]; })
+    var savedEntries = savedIds
+      .map(function (id) { return scoredById[id]; })
       .filter(Boolean);
 
     outlet.innerHTML =
@@ -565,7 +672,7 @@
           '<div class="page-header__row">' +
             '<h1 class="page-header__title">Saved</h1>' +
             '<span class="page-header__count" id="saved-jobs-count">' +
-              (savedJobs.length === 1 ? '1 saved' : savedJobs.length + ' saved') +
+              (savedEntries.length === 1 ? '1 saved' : savedEntries.length + ' saved') +
             '</span>' +
           '</div>' +
           '<p class="page-header__subtext">Your bookmarked roles, stored locally in this browser for quick review.</p>' +
@@ -574,14 +681,14 @@
       '</div>';
 
     var container = document.getElementById('saved-jobs-container');
-    if (savedJobs.length === 0) {
+    if (savedEntries.length === 0) {
       renderSavedEmptyState();
       return;
     }
 
     container.innerHTML =
       '<div class="jobs-grid" id="saved-jobs-grid">' +
-        savedJobs.map(renderJobCard).join('') +
+        savedEntries.map(renderJobCard).join('') +
       '</div>';
 
     bindCardActions(container);

@@ -191,6 +191,61 @@
   flex-wrap: wrap;
 }
 
+.job-card__badges {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* Subtle grey badge for scores < 40 */
+.badge--subtle {
+  background-color: var(--color-bg);
+  border-color: var(--color-border);
+  color: var(--color-ink-subtle);
+}
+
+/* Preferences unset banner */
+.match-banner {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.match-banner__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* Threshold toggle row inside filter bar footer */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.toggle-row__meta {
+  font-size: var(--text-sm);
+  color: var(--color-ink-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.checkbox--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.checkbox--disabled .checkbox__input {
+  cursor: not-allowed;
+}
+
 /* Saved toggle state uses muted green semantic token (not deep red accent) */
 .btn--saved {
   border-color: var(--color-success-border);
