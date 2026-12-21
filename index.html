@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Job Notification App</title>
-  <meta name="description" content="Job Notification App route shell and shared navigation.">
+  <title>Job Notification Tracker</title>
+  <meta name="description" content="Precision-matched job discovery delivered daily at 9AM.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="styles/layout.css">
   <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/navigation.css">
+  <link rel="stylesheet" href="styles/pages.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -23,9 +24,9 @@
     <!-- Shared Top Navigation Bar -->
     <header class="nav-bar" role="banner">
       <div class="app-container nav-bar__inner">
-        <a href="/" class="nav-bar__brand" data-route-link aria-label="Job Notification App home">
+        <a href="/" class="nav-bar__brand" data-route-link aria-label="Job Notification Tracker home">
           <span class="nav-bar__mark" aria-hidden="true"></span>
-          <span>Job Notification App</span>
+          <span>Job Notification Tracker</span>
         </a>
 
         <button
@@ -73,12 +74,15 @@
       </div>
     </header>
 
-    <!-- Route Placeholder View -->
+    <!-- Main Route Outlet -->
     <main class="route-main" id="main-content">
-      <div class="app-container">
-        <section class="route-view" aria-live="polite">
-          <h1 class="route-view__title" id="route-heading">Home</h1>
-          <p class="route-view__subtext" id="route-subtext">This section will be built in the next step.</p>
+      <div class="app-container" id="route-outlet" aria-live="polite">
+        <section class="landing-hero">
+          <h1 class="landing-hero__title">Stop Missing The Right Jobs.</h1>
+          <p class="landing-hero__subtext">Precision-matched job discovery delivered daily at 9AM.</p>
+          <div class="landing-hero__actions">
+            <a href="/settings" class="btn btn--primary btn--lg" data-route-link>Start Tracking</a>
+          </div>
         </section>
       </div>
     </main>

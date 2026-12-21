@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Job Notification Tracker — Page Layout Styles
+   ==========================================================================
+   Strict design system adherence:
+   - Uses tokens exclusively (zero raw hex codes)
+   - Spacing scale only: 8px, 16px, 24px, 40px, 64px
+   - Zero gradients, zero drop shadows, uniform 4px radius
+   - Transitions: 180ms ease-in-out only
+   - Body text blocks capped at 720px (var(--measure-text))
+   ========================================================================== */
+
+/* Shared page container rhythm */
+.page-shell {
+  width: 100%;
+  max-width: var(--measure-text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.page-header__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+  max-width: var(--measure-text);
+  margin: 0;
+}
+
+.page-header__subtext {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-relaxed);
+  color: var(--color-ink-muted);
+  max-width: var(--measure-text);
+  margin: 0;
+}
+
+/* Landing page (/) — calm, high-whitespace editorial hero */
+.landing-hero {
+  width: 100%;
+  max-width: var(--measure-text);
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.landing-hero__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+  max-width: var(--measure-text);
+  margin: 0;
+}
+
+.landing-hero__subtext {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-relaxed);
+  color: var(--color-ink-muted);
+  max-width: var(--measure-text);
+  margin: 0;
+}
+
+.landing-hero__actions {
+  padding-top: var(--space-1);
+}
+
+/* Settings placeholder form */
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.settings-note {
+  font-size: var(--text-sm);
+  color: var(--color-ink-subtle);
+  line-height: var(--leading-body);
+  max-width: var(--measure-text);
+  margin: 0;
+}
+
+/* Flat accessible radio selector for Mode (Remote / Hybrid / Onsite) */
+.mode-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: var(--measure-text);
+}
+
+.mode-group__options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.mode-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-default);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition-base);
+}
+
+.mode-option:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+}
+
+.mode-option__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mode-option:has(.mode-option__input:checked) {
+  border-color: var(--color-ink);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-ink);
+}
+
+.mode-option:has(.mode-option__input:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .landing-hero {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+
+  .landing-hero__title,
+  .page-header__title {
+    font-size: var(--text-3xl);
+  }
+
+  .mode-group__options {
+    grid-template-columns: 1fr;
+  }
+}

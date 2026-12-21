@@ -1,57 +1,188 @@
 /* ==========================================================================
-   Job Notification App — Client-Side Route Shell & Navigation Controller
+   Job Notification Tracker — Client-Side Route Shell & View Renderer
    ==========================================================================
-   Scope: Route skeleton and shared navigation only.
+   Scope: Route skeleton, shared navigation, and static UI placeholders only.
+   - No dataset, no matching, no filtering, no digest logic, no backend
+   - No state management or saving
    - Zero page reloads between routes (History API on HTTP/HTTPS)
    - Graceful hash fallback on file:// protocol
    - Clicking the active link is a strict no-op (zero reload, zero flicker)
-   - Unknown routes render the calm 404 Page Not Found view
-   - Accessible mobile hamburger dropdown panel
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  var PLACEHOLDER_SUBTEXT = 'This section will be built in the next step.';
+  var APP_NAME = 'Job Notification Tracker';
 
   var ROUTES = {
     '/': {
-      title: 'Home',
-      subtext: PLACEHOLDER_SUBTEXT
+      title: APP_NAME,
+      render: function () {
+        return (
+          '<section class="landing-hero">' +
+            '<h1 class="landing-hero__title">Stop Missing The Right Jobs.</h1>' +
+            '<p class="landing-hero__subtext">Precision-matched job discovery delivered daily at 9AM.</p>' +
+            '<div class="landing-hero__actions">' +
+              '<a href="/settings" class="btn btn--primary btn--lg" data-route-link>Start Tracking</a>' +
+            '</div>' +
+          '</section>'
+        );
+      }
     },
     '/dashboard': {
-      title: 'Dashboard',
-      subtext: PLACEHOLDER_SUBTEXT
+      title: 'Dashboard — ' + APP_NAME,
+      render: function () {
+        return (
+          '<div class="page-shell">' +
+            '<header class="page-header">' +
+              '<h1 class="page-header__title">Dashboard</h1>' +
+            '</header>' +
+            '<section class="state-empty" aria-label="Dashboard status">' +
+              '<p class="state-empty__body">No jobs yet. In the next step, you will load a realistic dataset.</p>' +
+            '</section>' +
+          '</div>'
+        );
+      }
     },
     '/saved': {
-      title: 'Saved',
-      subtext: PLACEHOLDER_SUBTEXT
+      title: 'Saved — ' + APP_NAME,
+      render: function () {
+        return (
+          '<div class="page-shell">' +
+            '<header class="page-header">' +
+              '<h1 class="page-header__title">Saved</h1>' +
+            '</header>' +
+            '<section class="state-empty" aria-label="Saved jobs status">' +
+              '<h2 class="state-empty__title">No saved jobs yet</h2>' +
+              '<p class="state-empty__body">Jobs you bookmark from the dashboard will appear here for focused review. No roles have been saved yet.</p>' +
+            '</section>' +
+          '</div>'
+        );
+      }
     },
     '/digest': {
-      title: 'Digest',
-      subtext: PLACEHOLDER_SUBTEXT
+      title: 'Digest — ' + APP_NAME,
+      render: function () {
+        return (
+          '<div class="page-shell">' +
+            '<header class="page-header">' +
+              '<h1 class="page-header__title">Digest</h1>' +
+            '</header>' +
+            '<section class="state-empty" aria-label="Daily digest status">' +
+              '<h2 class="state-empty__title">Daily summary arriving soon</h2>' +
+              '<p class="state-empty__body">A calm morning briefing of precision-matched opportunities will be generated here daily at 9AM once digest delivery is enabled.</p>' +
+            '</section>' +
+          '</div>'
+        );
+      }
     },
     '/settings': {
-      title: 'Settings',
-      subtext: PLACEHOLDER_SUBTEXT
+      title: 'Settings — ' + APP_NAME,
+      render: function () {
+        return (
+          '<div class="page-shell">' +
+            '<header class="page-header">' +
+              '<h1 class="page-header__title">Settings</h1>' +
+              '<p class="page-header__subtext">Placeholder fields for future tracking preferences. No values are saved in this step.</p>' +
+            '</header>' +
+            '<section class="card card--spacious" aria-label="Preference placeholders">' +
+              '<form class="settings-form" onsubmit="return false;">' +
+                '<div class="field">' +
+                  '<label class="field__label" for="pref-role-keywords">Role keywords</label>' +
+                  '<input' +
+                    ' class="input"' +
+                    ' id="pref-role-keywords"' +
+                    ' type="text"' +
+                    ' placeholder="e.g., Frontend Engineer, Product Designer, Backend Developer"' +
+                  '>' +
+                  '<span class="field__hint">Separate multiple titles or keywords with commas.</span>' +
+                '</div>' +
+
+                '<div class="field">' +
+                  '<label class="field__label" for="pref-locations">Preferred locations</label>' +
+                  '<input' +
+                    ' class="input"' +
+                    ' id="pref-locations"' +
+                    ' type="text"' +
+                    ' placeholder="e.g., Bengaluru, Mumbai, London"' +
+                  '>' +
+                  '<span class="field__hint">List one or more cities or regions.</span>' +
+                '</div>' +
+
+                '<fieldset class="mode-group">' +
+                  '<legend class="field__label">Mode</legend>' +
+                  '<div class="mode-group__options">' +
+                    '<label class="mode-option">' +
+                      '<input class="mode-option__input" type="radio" name="work-mode" value="remote">' +
+                      '<span>Remote</span>' +
+                    '</label>' +
+                    '<label class="mode-option">' +
+                      '<input class="mode-option__input" type="radio" name="work-mode" value="hybrid">' +
+                      '<span>Hybrid</span>' +
+                    '</label>' +
+                    '<label class="mode-option">' +
+                      '<input class="mode-option__input" type="radio" name="work-mode" value="onsite">' +
+                      '<span>Onsite</span>' +
+                    '</label>' +
+                  '</div>' +
+                '</fieldset>' +
+
+                '<div class="field">' +
+                  '<label class="field__label" for="pref-experience">Experience level</label>' +
+                  '<div class="select-wrapper">' +
+                    '<select class="select" id="pref-experience">' +
+                      '<option value="" selected>Select experience level</option>' +
+                      '<option value="entry">Entry / Fresher</option>' +
+                      '<option value="0-2">0–2 years</option>' +
+                      '<option value="2-5">2–5 years</option>' +
+                      '<option value="5-plus">5+ years</option>' +
+                      '<option value="lead">Lead / Principal</option>' +
+                    '</select>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="card__footer">' +
+                  '<p class="settings-note">UI placeholder only &mdash; preference saving will be added in a later step.</p>' +
+                '</div>' +
+              '</form>' +
+            '</section>' +
+          '</div>'
+        );
+      }
     },
     '/proof': {
-      title: 'Proof',
-      subtext: PLACEHOLDER_SUBTEXT
+      title: 'Proof — ' + APP_NAME,
+      render: function () {
+        return (
+          '<div class="page-shell">' +
+            '<header class="page-header">' +
+              '<h1 class="page-header__title">Proof</h1>' +
+              '<p class="page-header__subtext">Artifact collection and release verification records will appear here in a later step.</p>' +
+            '</header>' +
+          '</div>'
+        );
+      }
     }
   };
 
   var NOT_FOUND_ROUTE = {
-    title: 'Page Not Found',
-    subtext: 'The page you are looking for does not exist.'
+    title: 'Page Not Found — ' + APP_NAME,
+    render: function () {
+      return (
+        '<div class="page-shell">' +
+          '<header class="page-header">' +
+            '<h1 class="page-header__title">Page Not Found</h1>' +
+            '<p class="page-header__subtext">The page you are looking for does not exist.</p>' +
+          '</header>' +
+        '</div>'
+      );
+    }
   };
 
   var useHashRouting = window.location.protocol === 'file:';
-  var appName = 'Job Notification App';
 
-  var routeHeading = document.getElementById('route-heading');
-  var routeSubtext = document.getElementById('route-subtext');
-  var navLinks = document.querySelectorAll('[data-route-link]');
+  var routeOutlet = document.getElementById('route-outlet');
+  var navLinks = document.querySelectorAll('.nav-bar [data-route-link]');
   var navToggle = document.getElementById('nav-toggle');
   var navMenu = document.getElementById('primary-nav');
   var navBar = document.querySelector('.nav-bar');
@@ -112,14 +243,11 @@
       ? ROUTES[normalized]
       : NOT_FOUND_ROUTE;
 
-    if (routeHeading) {
-      routeHeading.textContent = route.title;
-    }
-    if (routeSubtext) {
-      routeSubtext.textContent = route.subtext;
+    if (routeOutlet) {
+      routeOutlet.innerHTML = route.render();
     }
 
-    document.title = route.title + ' — ' + appName;
+    document.title = route.title;
     syncActiveLinks(normalized);
   }
 
@@ -141,24 +269,25 @@
     }
   }
 
-  /* Bind route link clicks */
-  navLinks.forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      /* Preserve standard browser behavior for modified/new-tab clicks */
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      ) {
-        return;
-      }
+  /* Event delegation handles both top nav links and in-page CTA links */
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-route-link]');
+    if (!link) return;
 
-      event.preventDefault();
-      navigateTo(link.getAttribute('href'));
-    });
+    /* Preserve standard browser behavior for modified/new-tab clicks */
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    navigateTo(link.getAttribute('href'));
   });
 
   /* Browser Back / Forward navigation */
