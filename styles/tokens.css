@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Job Notification App — Design System Tokens
+   ==========================================================================
+   Philosophy: Calm, intentional, coherent, confident.
+   Strict rules:
+   - No gradients, no glassmorphism, no neon colors, no drop shadows.
+   - Accent (#8B0000) is strictly reserved for primary actions only.
+   - 4 functional color tokens on #F7F6F3 canvas: Ink (#111111), Accent (#8B0000),
+     Success (#3B664A), Warning (#7F5A1C). No extra hex shades.
+   - Strict 5-step spacing scale: 8px, 16px, 24px, 40px, 64px.
+   - Uniform border radius across all surfaces and controls.
+   - Transitions: 150-200ms ease-in-out only.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Color System (4 color families max)
+     ------------------------------------------------------------------------ */
+
+  /* Neutral family (canvas & ink) */
+  --color-bg: #F7F6F3;
+  --color-surface: #F7F6F3;
+  --color-surface-subtle: rgba(17, 17, 17, 0.035);
+  --color-ink: #111111;
+  --color-ink-muted: rgba(17, 17, 17, 0.70);
+  --color-ink-subtle: rgba(17, 17, 17, 0.60);
+  --color-border: rgba(17, 17, 17, 0.14);
+  --color-border-strong: rgba(17, 17, 17, 0.30);
+  --color-hover-neutral: rgba(17, 17, 17, 0.04);
+
+  /* Accent (deep red — STRICTLY reserved for primary actions only) */
+  --color-accent: #8B0000;
+  --color-on-accent: #F7F6F3;
+
+  /* Semantic Success (muted green) */
+  --color-success: #3B664A;
+  --color-success-tint: rgba(59, 102, 74, 0.08);
+  --color-success-border: rgba(59, 102, 74, 0.32);
+
+  /* Semantic Warning (muted amber) */
+  --color-warning: #7F5A1C;
+  --color-warning-tint: rgba(127, 90, 28, 0.08);
+  --color-warning-border: rgba(127, 90, 28, 0.34);
+
+  /* Semantic Error (neutral ink treatment so #8B0000 stays primary-action-only) */
+  --color-error: var(--color-ink);
+  --color-error-tint: rgba(17, 17, 17, 0.04);
+  --color-error-border: var(--color-border-strong);
+
+  /* ------------------------------------------------------------------------
+     2. Typography System
+     ------------------------------------------------------------------------ */
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', Times, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Strict type scale (no random sizes) */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 40px;
+  --text-4xl: 48px;
+
+  /* Font weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Line heights */
+  --leading-tight: 1.15;
+  --leading-heading: 1.25;
+  --leading-control: 1.2;
+  --leading-body: 1.65;
+  --leading-relaxed: 1.75;
+
+  /* Letter spacing */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-caps: 0.08em;
+
+  /* Reading measure */
+  --measure-text: 720px;
+
+  /* ------------------------------------------------------------------------
+     3. Spacing System (STRICT: 8px, 16px, 24px, 40px, 64px ONLY)
+     ------------------------------------------------------------------------ */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+
+  /* ------------------------------------------------------------------------
+     4. Shape & Border System (Uniform radius, no drop shadows)
+     ------------------------------------------------------------------------ */
+  --radius: 4px;
+  --border-width: 1px;
+  --border-default: var(--border-width) solid var(--color-border);
+  --border-strong: var(--border-width) solid var(--color-border-strong);
+  --border-success: var(--border-width) solid var(--color-success-border);
+  --border-warning: var(--border-width) solid var(--color-warning-border);
+
+  /* Focus ring (flat solid outline in primary ink, no glow shadow) */
+  --focus-ring: 2px solid var(--color-ink);
+  --focus-offset: 2px;
+
+  /* ------------------------------------------------------------------------
+     5. Layout System
+     ------------------------------------------------------------------------ */
+  --container-max: 1360px;
+  --topbar-height: 64px;
+  --workspace-ratio: 70%;
+  --panel-ratio: 30%;
+
+  /* ------------------------------------------------------------------------
+     6. Interaction / Motion (150-200ms ease-in-out, no bounce, no parallax)
+     ------------------------------------------------------------------------ */
+  --duration-fast: 150ms;
+  --duration-base: 180ms;
+  --easing: ease-in-out;
+  --transition-base: color var(--duration-base) var(--easing),
+                     background-color var(--duration-base) var(--easing),
+                     border-color var(--duration-base) var(--easing),
+                     opacity var(--duration-base) var(--easing),
+                     filter var(--duration-base) var(--easing);
+}

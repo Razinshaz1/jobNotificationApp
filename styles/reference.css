@@ -1,0 +1,312 @@
+/* ==========================================================================
+   Design System Reference Page — Specimen Helpers Only
+   Not required by production product views.
+   ========================================================================== */
+
+/* Color swatch grid */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-2);
+}
+
+.swatch {
+  border: var(--border-default);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.swatch__chip {
+  height: 72px;
+  border-bottom: var(--border-default);
+}
+
+.swatch__chip--bg {
+  background-color: var(--color-bg);
+}
+
+.swatch__chip--ink {
+  background-color: var(--color-ink);
+}
+
+.swatch__chip--accent {
+  background-color: var(--color-accent);
+}
+
+.swatch__chip--success {
+  background-color: var(--color-success);
+}
+
+.swatch__chip--warning {
+  background-color: var(--color-warning);
+}
+
+.swatch__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+}
+
+.swatch__name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+  line-height: var(--leading-control);
+}
+
+.swatch__hex {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.swatch__role {
+  font-size: var(--text-xs);
+  color: var(--color-ink-subtle);
+  line-height: var(--leading-body);
+}
+
+/* Typography specimen rows */
+.type-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.type-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-default);
+}
+
+.type-row:first-child {
+  padding-top: 0;
+}
+
+.type-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.type-row__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-ink-subtle);
+}
+
+.type-row__token {
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+}
+
+.specimen-h1 {
+  font-family: var(--font-serif);
+  font-size: var(--text-4xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: var(--weight-semibold);
+}
+
+.specimen-h2 {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tight);
+  font-weight: var(--weight-semibold);
+}
+
+.specimen-h3 {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tight);
+  font-weight: var(--weight-semibold);
+}
+
+.specimen-lead {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-ink-muted);
+  max-width: var(--measure-text);
+}
+
+.specimen-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--color-ink);
+  max-width: var(--measure-text);
+}
+
+.specimen-sm {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+  max-width: var(--measure-text);
+}
+
+.specimen-xs {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: var(--leading-control);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--color-ink-subtle);
+}
+
+/* Spacing scale visual bars */
+.space-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.space-row {
+  display: grid;
+  grid-template-columns: 120px 64px minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.space-row__token {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+.space-row__value {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-ink-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.space-row__bar {
+  height: 16px;
+  background-color: var(--color-ink);
+  border-radius: var(--radius);
+}
+
+/* Clean 2-column specimen grids */
+.specimen-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* Form specimen stack */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.form-grid__span-2 {
+  grid-column: 1 / -1;
+}
+
+/* Divider-separated spec list (in secondary panel) */
+.spec-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spec-list__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-1);
+  margin: 0;
+  border-bottom: var(--border-default);
+  font-size: var(--text-sm);
+}
+
+.spec-list__item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.spec-list__key {
+  color: var(--color-ink-subtle);
+}
+
+.spec-list__value {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+  text-align: right;
+}
+
+/* Subtle section navigation anchors inside reference */
+.status-preview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.status-toggle {
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-default);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.status-toggle:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+}
+
+.status-toggle.is-active {
+  border-color: var(--color-ink);
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+/* Compact rule list inside secondary panel */
+.rule-list {
+  margin: 0;
+  padding-left: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  line-height: var(--leading-body);
+}
+
+.rule-list li + li {
+  margin-top: var(--space-1);
+}
+
+@media (max-width: 720px) {
+  .type-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+
+  .specimen-grid-2,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .space-row {
+    grid-template-columns: 96px 48px minmax(0, 1fr);
+  }
+}
