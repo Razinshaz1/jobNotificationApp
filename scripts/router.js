@@ -31,33 +31,18 @@
     },
     '/dashboard': {
       title: 'Dashboard — ' + APP_NAME,
-      render: function () {
-        return (
-          '<div class="page-shell">' +
-            '<header class="page-header">' +
-              '<h1 class="page-header__title">Dashboard</h1>' +
-            '</header>' +
-            '<section class="state-empty" aria-label="Dashboard status">' +
-              '<p class="state-empty__body">No jobs yet. In the next step, you will load a realistic dataset.</p>' +
-            '</section>' +
-          '</div>'
-        );
+      mount: function (outlet) {
+        if (window.JobsUI && typeof window.JobsUI.mountDashboard === 'function') {
+          window.JobsUI.mountDashboard(outlet);
+        }
       }
     },
     '/saved': {
       title: 'Saved — ' + APP_NAME,
-      render: function () {
-        return (
-          '<div class="page-shell">' +
-            '<header class="page-header">' +
-              '<h1 class="page-header__title">Saved</h1>' +
-            '</header>' +
-            '<section class="state-empty" aria-label="Saved jobs status">' +
-              '<h2 class="state-empty__title">No saved jobs yet</h2>' +
-              '<p class="state-empty__body">Jobs you bookmark from the dashboard will appear here for focused review. No roles have been saved yet.</p>' +
-            '</section>' +
-          '</div>'
-        );
+      mount: function (outlet) {
+        if (window.JobsUI && typeof window.JobsUI.mountSaved === 'function') {
+          window.JobsUI.mountSaved(outlet);
+        }
       }
     },
     '/digest': {
@@ -243,8 +228,16 @@
       ? ROUTES[normalized]
       : NOT_FOUND_ROUTE;
 
+    if (window.JobsUI && typeof window.JobsUI.closeModal === 'function') {
+      window.JobsUI.closeModal();
+    }
+
     if (routeOutlet) {
-      routeOutlet.innerHTML = route.render();
+      if (typeof route.mount === 'function') {
+        route.mount(routeOutlet);
+      } else {
+        routeOutlet.innerHTML = route.render();
+      }
     }
 
     document.title = route.title;
