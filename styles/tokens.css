@@ -28,7 +28,7 @@
   --color-border-strong: rgba(17, 17, 17, 0.30);
   --color-hover-neutral: rgba(17, 17, 17, 0.04);
 
-  /* Accent (deep red — STRICTLY reserved for primary actions only) */
+  /* Accent (deep red — primary actions and active navigation underline) */
   --color-accent: #8B0000;
   --color-on-accent: #F7F6F3;
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Job Notification App — Design System Foundation</title>
-  <meta name="description" content="Design system tokens, layout structure, and reusable UI components for Job Notification App.">
+  <title>Job Notification App</title>
+  <meta name="description" content="Job Notification App route shell and shared navigation.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,658 +14,76 @@
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/layout.css">
   <link rel="stylesheet" href="styles/components.css">
-  <link rel="stylesheet" href="styles/reference.css">
+  <link rel="stylesheet" href="styles/navigation.css">
 </head>
 <body>
-  <a href="#main-workspace" class="skip-link">Skip to primary workspace</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <div class="app-shell">
-    <!-- ====================================================================
-         1. TOP BAR
-         Left: App name | Center: Progress (Step X / Y) | Right: Status badge
-         ==================================================================== -->
-    <header class="top-bar" role="banner">
-      <div class="app-container top-bar__inner">
-        <a href="#" class="top-bar__brand" aria-label="Job Notification App home">
-          <span class="top-bar__mark" aria-hidden="true"></span>
+    <!-- Shared Top Navigation Bar -->
+    <header class="nav-bar" role="banner">
+      <div class="app-container nav-bar__inner">
+        <a href="/" class="nav-bar__brand" data-route-link aria-label="Job Notification App home">
+          <span class="nav-bar__mark" aria-hidden="true"></span>
           <span>Job Notification App</span>
         </a>
 
-        <div class="top-bar__progress" aria-label="Workflow progress">
-          <span class="top-bar__step-label" id="step-label">Step 1 / 4</span>
-          <div
-            class="progress-track"
-            role="progressbar"
-            aria-labelledby="step-label"
-            aria-valuenow="1"
-            aria-valuemin="1"
-            aria-valuemax="4"
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg
+            class="nav-toggle__icon"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="square"
+            aria-hidden="true"
           >
-            <div class="progress-track__fill" id="progress-fill" style="width: 25%;"></div>
-          </div>
-        </div>
+            <line x1="3" y1="5" x2="17" y2="5"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="15" x2="17" y2="15"></line>
+          </svg>
+        </button>
 
-        <div class="top-bar__status">
-          <span class="badge badge--warning" id="global-status-badge" aria-live="polite">
-            <span class="badge__dot" aria-hidden="true"></span>
-            <span id="global-status-text">In Progress</span>
-          </span>
-        </div>
+        <nav class="nav-menu" id="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li class="nav-list__item">
+              <a href="/dashboard" class="nav-link" data-route-link>Dashboard</a>
+            </li>
+            <li class="nav-list__item">
+              <a href="/saved" class="nav-link" data-route-link>Saved</a>
+            </li>
+            <li class="nav-list__item">
+              <a href="/digest" class="nav-link" data-route-link>Digest</a>
+            </li>
+            <li class="nav-list__item">
+              <a href="/settings" class="nav-link" data-route-link>Settings</a>
+            </li>
+            <li class="nav-list__item">
+              <a href="/proof" class="nav-link" data-route-link>Proof</a>
+            </li>
+          </ul>
+        </nav>
       </div>
     </header>
 
-    <!-- ====================================================================
-         2. CONTEXT HEADER
-         Large serif headline | One-line subtext | Clear purpose, no hype
-         ==================================================================== -->
-    <section class="context-header" aria-labelledby="page-title">
+    <!-- Route Placeholder View -->
+    <main class="route-main" id="main-content">
       <div class="app-container">
-        <p class="context-header__eyebrow">Foundation &middot; Version 1.0</p>
-        <h1 class="context-header__title" id="page-title">Design System Foundation</h1>
-        <p class="context-header__subtext">
-          Core color tokens, typography scale, spacing rules, layout architecture, and interface primitives prepared before product implementation.
-        </p>
+        <section class="route-view" aria-live="polite">
+          <h1 class="route-view__title" id="route-heading">Home</h1>
+          <p class="route-view__subtext" id="route-subtext">This section will be built in the next step.</p>
+        </section>
       </div>
-    </section>
-
-    <!-- ====================================================================
-         3. MAIN SPLIT: PRIMARY WORKSPACE (70%) + SECONDARY PANEL (30%)
-         ==================================================================== -->
-    <div class="workspace-shell">
-      <div class="app-container workspace-grid">
-        <!-- PRIMARY WORKSPACE (70%) -->
-        <main class="primary-workspace" id="main-workspace">
-
-          <!-- 01. Color System -->
-          <section class="ds-section" id="colors" aria-labelledby="heading-colors">
-            <div class="ds-section__header">
-              <span class="ds-section__kicker">01 &middot; Foundations</span>
-              <h2 id="heading-colors">Color System</h2>
-              <p class="ds-section__desc">
-                Restrained to four color families across the entire interface: neutral paper and ink, deep red accent, muted green success, and muted amber warning.
-              </p>
-            </div>
-
-            <div class="swatch-grid">
-              <article class="swatch">
-                <div class="swatch__chip swatch__chip--bg" aria-hidden="true"></div>
-                <div class="swatch__meta">
-                  <span class="swatch__name">Background</span>
-                  <span class="swatch__hex">#F7F6F3</span>
-                  <span class="swatch__role">Global off-white canvas. Never pure white.</span>
-                </div>
-              </article>
-
-              <article class="swatch">
-                <div class="swatch__chip swatch__chip--ink" aria-hidden="true"></div>
-                <div class="swatch__meta">
-                  <span class="swatch__name">Primary Text</span>
-                  <span class="swatch__hex">#111111</span>
-                  <span class="swatch__role">17.47:1 contrast on #F7F6F3. Borders use alpha steps.</span>
-                </div>
-              </article>
-
-              <article class="swatch">
-                <div class="swatch__chip swatch__chip--accent" aria-hidden="true"></div>
-                <div class="swatch__meta">
-                  <span class="swatch__name">Accent</span>
-                  <span class="swatch__hex">#8B0000</span>
-                  <span class="swatch__role">9.26:1 contrast. Strictly reserved for primary actions.</span>
-                </div>
-              </article>
-
-              <article class="swatch">
-                <div class="swatch__chip swatch__chip--success" aria-hidden="true"></div>
-                <div class="swatch__meta">
-                  <span class="swatch__name">Success</span>
-                  <span class="swatch__hex">#3B664A</span>
-                  <span class="swatch__role">6.10:1 contrast. Muted green for shipped and verified states.</span>
-                </div>
-              </article>
-
-              <article class="swatch">
-                <div class="swatch__chip swatch__chip--warning" aria-hidden="true"></div>
-                <div class="swatch__meta">
-                  <span class="swatch__name">Warning</span>
-                  <span class="swatch__hex">#7F5A1C</span>
-                  <span class="swatch__role">5.75:1 contrast. Muted amber for in-progress and caution states.</span>
-                </div>
-              </article>
-            </div>
-
-            <div class="callout">
-              <p class="callout__title">Strict color discipline</p>
-              <p class="callout__body">
-                Deep red (<code>#8B0000</code>) is reserved solely for primary action buttons. Surfaces, dividers, focus rings, progress bars, links, and error blocks are derived from <code>#F7F6F3</code> and <code>#111111</code>. Semantic statuses use muted green (<code>#3B664A</code>) and muted amber (<code>#7F5A1C</code>).
-              </p>
-            </div>
-          </section>
-
-          <!-- 02. Typography -->
-          <section class="ds-section" id="typography" aria-labelledby="heading-typography">
-            <div class="ds-section__header">
-              <span class="ds-section__kicker">02 &middot; Foundations</span>
-              <h2 id="heading-typography">Typography</h2>
-              <p class="ds-section__desc">
-                Editorial serif headings paired with clean sans-serif body text at 16px&ndash;18px, generous line-height (1.65&ndash;1.75), and a strict 720px reading measure.
-              </p>
-            </div>
-
-            <div class="card card--spacious">
-              <div class="type-list">
-                <div class="type-row">
-                  <div class="type-row__meta">
-                    <span class="type-row__token">--text-4xl</span>
-                    <span>Source Serif 4 &middot; 48px / 1.15</span>
-                  </div>
-                  <div class="specimen-h1">Editorial confidence</div>
-                </div>
-
-                <div class="type-row">
-                  <div class="type-row__meta">
-                    <span class="type-row__token">--text-2xl</span>
-                    <span>Source Serif 4 &middot; 32px / 1.25</span>
-                  </div>
-                  <div class="specimen-h2">Quiet hierarchy without noise</div>
-                </div>
-
-                <div class="type-row">
-                  <div class="type-row__meta">
-                    <span class="type-row__token">--text-xl</span>
-                    <span>Source Serif 4 &middot; 24px / 1.25</span>
-                  </div>
-                  <div class="specimen-h3">Section and card heading</div>
-                </div>
-
-                <div class="type-row">
-                  <div class="type-row__meta">
-                    <span class="type-row__token">--text-lg</span>
-                    <span>Inter &middot; 18px / 1.75</span>
-                  </div>
-                  <p class="specimen-lead">
-                    Lead copy explains the purpose of a screen in a single calm paragraph without exaggeration or promotional language.
-                  </p>
-                </div>
-
-                <div class="type-row">
-                  <div class="type-row__meta">
-                    <span class="type-row__token">--text-base</span>
-                    <span>Inter &middot; 16px / 1.65</span>
-                  </div>
-                  <p class="specimen-body">
-                    Standard body copy sits between 16px and 18px and never exceeds 720px in width. Generous line spacing keeps dense workflow screens comfortable to scan during repeated daily sessions.
-                  </p>
-                </div>
-
-                <div class="type-row">
-                  <div class="type-row__meta">
-                    <span class="type-row__token">--text-sm</span>
-                    <span>Inter &middot; 14px / 1.65</span>
-                  </div>
-                  <p class="specimen-sm">
-                    Supporting field hints, secondary metadata, and validation explanations.
-                  </p>
-                </div>
-
-                <div class="type-row">
-                  <div class="type-row__meta">
-                    <span class="type-row__token">--text-xs</span>
-                    <span>Inter &middot; 12px / Uppercase</span>
-                  </div>
-                  <span class="specimen-xs">Kicker label &middot; Status badge &middot; Table heading</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 03. Spacing System -->
-          <section class="ds-section" id="spacing" aria-labelledby="heading-spacing">
-            <div class="ds-section__header">
-              <span class="ds-section__kicker">03 &middot; Foundations</span>
-              <h2 id="heading-spacing">Spacing Scale</h2>
-              <p class="ds-section__desc">
-                Every margin, padding, and gap uses one of five approved values. Arbitrary values such as 13px or 27px are excluded from all stylesheets.
-              </p>
-            </div>
-
-            <div class="card">
-              <div class="space-list">
-                <div class="space-row">
-                  <span class="space-row__token">--space-1</span>
-                  <span class="space-row__value">8px</span>
-                  <div class="space-row__bar" style="width: 8px;" aria-hidden="true"></div>
-                </div>
-                <div class="space-row">
-                  <span class="space-row__token">--space-2</span>
-                  <span class="space-row__value">16px</span>
-                  <div class="space-row__bar" style="width: 16px;" aria-hidden="true"></div>
-                </div>
-                <div class="space-row">
-                  <span class="space-row__token">--space-3</span>
-                  <span class="space-row__value">24px</span>
-                  <div class="space-row__bar" style="width: 24px;" aria-hidden="true"></div>
-                </div>
-                <div class="space-row">
-                  <span class="space-row__token">--space-4</span>
-                  <span class="space-row__value">40px</span>
-                  <div class="space-row__bar" style="width: 40px;" aria-hidden="true"></div>
-                </div>
-                <div class="space-row">
-                  <span class="space-row__token">--space-5</span>
-                  <span class="space-row__value">64px</span>
-                  <div class="space-row__bar" style="width: 64px;" aria-hidden="true"></div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 04. Core Components -->
-          <section class="ds-section" id="components" aria-labelledby="heading-components">
-            <div class="ds-section__header">
-              <span class="ds-section__kicker">04 &middot; Components</span>
-              <h2 id="heading-components">Interface Primitives</h2>
-              <p class="ds-section__desc">
-                Predictable, flat-bordered controls sharing a single 4px border radius and 180ms ease-in-out transitions with zero drop shadows.
-              </p>
-            </div>
-
-            <!-- Buttons & Badges -->
-            <div class="specimen-grid-2">
-              <article class="card">
-                <div class="card__header">
-                  <div>
-                    <h3 class="card__title">Buttons</h3>
-                    <p class="card__subtitle">Primary solid deep red. Secondary outlined.</p>
-                  </div>
-                </div>
-                <div class="card__body">
-                  <div class="btn-group">
-                    <button type="button" class="btn btn--primary">Primary Action</button>
-                    <button type="button" class="btn btn--secondary">Secondary Action</button>
-                  </div>
-                  <div class="btn-group">
-                    <button type="button" class="btn btn--primary btn--sm">Small</button>
-                    <button type="button" class="btn btn--secondary btn--sm">Small</button>
-                    <button type="button" class="btn btn--ghost btn--sm">Ghost</button>
-                  </div>
-                  <div class="btn-group">
-                    <button type="button" class="btn btn--primary" disabled>Disabled Primary</button>
-                    <button type="button" class="btn btn--secondary" disabled>Disabled Secondary</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="card">
-                <div class="card__header">
-                  <div>
-                    <h3 class="card__title">Status Badges</h3>
-                    <p class="card__subtitle">Top Bar and record state indicators.</p>
-                  </div>
-                </div>
-                <div class="card__body">
-                  <div class="btn-group">
-                    <span class="badge badge--neutral">
-                      <span class="badge__dot" aria-hidden="true"></span>
-                      Not Started
-                    </span>
-                    <span class="badge badge--warning">
-                      <span class="badge__dot" aria-hidden="true"></span>
-                      In Progress
-                    </span>
-                    <span class="badge badge--success">
-                      <span class="badge__dot" aria-hidden="true"></span>
-                      Shipped
-                    </span>
-                  </div>
-                  <div class="btn-group">
-                    <span class="badge badge--error">
-                      <span class="badge__dot" aria-hidden="true"></span>
-                      Attention Required
-                    </span>
-                    <span class="badge badge--neutral">Neutral Label</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Form Inputs -->
-            <article class="card">
-              <div class="card__header">
-                <div>
-                  <h3 class="card__title">Form Controls</h3>
-                  <p class="card__subtitle">Clean borders, clear keyboard focus ring, and structured validation feedback.</p>
-                </div>
-              </div>
-              <div class="card__body">
-                <form class="form-grid" onsubmit="return false;" aria-label="Form control specimens">
-                  <div class="field">
-                    <label class="field__label" for="spec-text">Text Input</label>
-                    <input
-                      class="input"
-                      id="spec-text"
-                      type="text"
-                      placeholder="Placeholder copy"
-                    >
-                    <span class="field__hint">Helper copy explains expected format plainly.</span>
-                  </div>
-
-                  <div class="field">
-                    <label class="field__label" for="spec-select">Select Menu</label>
-                    <div class="select-wrapper">
-                      <select class="select" id="spec-select">
-                        <option value="option-1">Option One</option>
-                        <option value="option-2">Option Two</option>
-                        <option value="option-3">Option Three</option>
-                      </select>
-                    </div>
-                    <span class="field__hint">Native select styled with consistent border and height.</span>
-                  </div>
-
-                  <div class="field">
-                    <label class="field__label" for="spec-error">Invalid State</label>
-                    <input
-                      class="input input--error"
-                      id="spec-error"
-                      type="email"
-                      value="name@invalid"
-                      aria-invalid="true"
-                      aria-describedby="spec-error-msg"
-                    >
-                    <span class="field__error" id="spec-error-msg">
-                      This address is missing a domain extension. Enter a complete address such as name@company.com.
-                    </span>
-                  </div>
-
-                  <div class="field">
-                    <label class="field__label" for="spec-disabled">Disabled Input</label>
-                    <input
-                      class="input"
-                      id="spec-disabled"
-                      type="text"
-                      value="Read-only value"
-                      disabled
-                    >
-                    <span class="field__hint">Muted surface indicates non-editable state.</span>
-                  </div>
-
-                  <div class="field form-grid__span-2">
-                    <label class="field__label" for="spec-textarea">Textarea</label>
-                    <textarea
-                      class="textarea"
-                      id="spec-textarea"
-                      placeholder="Multi-line input retains the same radius, padding, and focus outline."
-                    ></textarea>
-                  </div>
-
-                  <div class="field form-grid__span-2">
-                    <label class="checkbox">
-                      <input type="checkbox" class="checkbox__input">
-                      <span class="checkbox__label">Checkbox primitive uses uniform radius and muted green confirmation.</span>
-                    </label>
-                  </div>
-                </form>
-              </div>
-            </article>
-
-            <!-- Card Anatomy -->
-            <article class="card card--interactive">
-              <div class="card__header">
-                <div>
-                  <h3 class="card__title">Standard Card Surface</h3>
-                  <p class="card__subtitle">Hairline border, generous internal spacing, no drop shadows.</p>
-                </div>
-                <span class="badge badge--neutral">Surface</span>
-              </div>
-              <div class="card__body">
-                <p>
-                  Cards group related controls and information into predictable blocks. Interactive cards adjust only their border contrast on hover over 180ms with an ease-in-out curve.
-                </p>
-              </div>
-              <div class="card__footer">
-                <span class="specimen-sm">Footer metadata slot</span>
-                <div class="btn-group">
-                  <button type="button" class="btn btn--secondary btn--sm">Secondary</button>
-                  <button type="button" class="btn btn--primary btn--sm">Primary</button>
-                </div>
-              </div>
-            </article>
-          </section>
-
-          <!-- 05. Error & Empty States -->
-          <section class="ds-section" id="states" aria-labelledby="heading-states">
-            <div class="ds-section__header">
-              <span class="ds-section__kicker">05 &middot; System States</span>
-              <h2 id="heading-states">Error &amp; Empty States</h2>
-              <p class="ds-section__desc">
-                Errors state clearly what happened and how to resolve it without blaming the user. Empty screens always present a clear next action.
-              </p>
-            </div>
-
-            <!-- Error State Pattern -->
-            <article class="state-error" role="alert">
-              <span class="state-error__eyebrow">Error State Pattern</span>
-              <h3 class="state-error__title">Unable to validate this configuration</h3>
-              <div class="state-error__details">
-                <div>
-                  <p class="state-error__label">What went wrong</p>
-                  <p class="state-error__text">
-                    The verification request timed out before receiving a response from the service endpoint. No changes were saved.
-                  </p>
-                </div>
-                <div>
-                  <p class="state-error__label">How to fix it</p>
-                  <p class="state-error__text">
-                    Confirm the endpoint URL is reachable on your current connection, then retry the check or edit the entry below.
-                  </p>
-                </div>
-              </div>
-              <div class="btn-group">
-                <button type="button" class="btn btn--primary btn--sm">Retry Check</button>
-                <button type="button" class="btn btn--secondary btn--sm">Review Details</button>
-              </div>
-            </article>
-
-            <!-- Empty State Pattern -->
-            <article class="state-empty">
-              <span class="state-empty__eyebrow">Empty State Pattern</span>
-              <h3 class="state-empty__title">No entries configured yet</h3>
-              <p class="state-empty__body">
-                This workspace will display active records once the first item is created. Start by adding a single record, or review the step guidance in the side panel.
-              </p>
-              <div class="btn-group">
-                <button type="button" class="btn btn--primary">Create First Entry</button>
-                <button type="button" class="btn btn--secondary">Read Documentation</button>
-              </div>
-            </article>
-
-            <!-- Semantic Callouts -->
-            <div class="specimen-grid-2">
-              <div class="callout callout--success">
-                <p class="callout__title">Verification complete</p>
-                <p class="callout__body">Muted green confirms completed steps without visual urgency.</p>
-              </div>
-              <div class="callout callout--warning">
-                <p class="callout__title">Pending review</p>
-                <p class="callout__body">Muted amber signals items awaiting action or verification.</p>
-              </div>
-            </div>
-          </section>
-        </main>
-
-        <!-- SECONDARY PANEL (30%) -->
-        <aside class="secondary-panel" aria-label="Step guidance and specifications">
-          <div class="card">
-            <div class="card__header">
-              <div>
-                <span class="ds-section__kicker">Secondary Panel</span>
-                <h3 class="card__title">Step Explanation</h3>
-              </div>
-            </div>
-            <div class="card__body">
-              <p class="specimen-sm">
-                This 30% column accompanies every future product screen. It anchors context, a copyable implementation prompt or specification snippet, and consistent actions without crowding the primary workspace.
-              </p>
-
-              <div class="prompt-box">
-                <div class="prompt-box__header">
-                  <span class="prompt-box__label">Copyable Prompt Box</span>
-                  <button
-                    type="button"
-                    class="btn btn--secondary btn--sm"
-                    id="copy-prompt-btn"
-                    data-copy-target="prompt-content"
-                  >
-                    Copy
-                  </button>
-                </div>
-                <pre class="prompt-box__content" id="prompt-content">Follow the Job Notification App design system:
-- Canvas: #F7F6F3 | Ink: #111111 | Accent: #8B0000
-- Success: #3B664A | Warning: #7F5A1C (4 color families max)
-- Spacing scale only: 8, 16, 24, 40, 64px
-- Radius: 4px everywhere | Shadows: none
-- Transitions: 180ms ease-in-out | No gradients
-- Shell: Top Bar -> Context Header -> 70/30 Split -> Proof Footer</pre>
-              </div>
-              <span class="sr-only" id="copy-status" aria-live="polite"></span>
-
-              <div class="btn-stack">
-                <button
-                  type="button"
-                  class="btn btn--primary btn--full"
-                  id="copy-prompt-primary"
-                  data-copy-target="prompt-content"
-                >
-                  Copy Design Rules
-                </button>
-                <a href="DESIGN_SYSTEM.md" class="btn btn--secondary btn--full">Open Specification</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card__header">
-              <div>
-                <h3 class="card__title">Top Bar Status Preview</h3>
-                <p class="card__subtitle">Verify all three required header states.</p>
-              </div>
-            </div>
-            <div class="card__body">
-              <div class="status-preview-controls" role="group" aria-label="Preview top bar status badge">
-                <button
-                  type="button"
-                  class="status-toggle"
-                  data-status-label="Not Started"
-                  data-status-variant="badge--neutral"
-                  data-step="0"
-                >
-                  Not Started
-                </button>
-                <button
-                  type="button"
-                  class="status-toggle is-active"
-                  data-status-label="In Progress"
-                  data-status-variant="badge--warning"
-                  data-step="1"
-                >
-                  In Progress
-                </button>
-                <button
-                  type="button"
-                  class="status-toggle"
-                  data-status-label="Shipped"
-                  data-status-variant="badge--success"
-                  data-step="4"
-                >
-                  Shipped
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card__header">
-              <div>
-                <h3 class="card__title">System Contract</h3>
-              </div>
-            </div>
-            <div class="card__body">
-              <ul class="spec-list">
-                <li class="spec-list__item">
-                  <span class="spec-list__key">Layout split</span>
-                  <span class="spec-list__value">70% / 30%</span>
-                </li>
-                <li class="spec-list__item">
-                  <span class="spec-list__key">Color limit</span>
-                  <span class="spec-list__value">4 families</span>
-                </li>
-                <li class="spec-list__item">
-                  <span class="spec-list__key">Text measure</span>
-                  <span class="spec-list__value">720px max</span>
-                </li>
-                <li class="spec-list__item">
-                  <span class="spec-list__key">Spacing scale</span>
-                  <span class="spec-list__value">8/16/24/40/64</span>
-                </li>
-                <li class="spec-list__item">
-                  <span class="spec-list__key">Border radius</span>
-                  <span class="spec-list__value">4px uniform</span>
-                </li>
-                <li class="spec-list__item">
-                  <span class="spec-list__key">Shadows</span>
-                  <span class="spec-list__value">none</span>
-                </li>
-                <li class="spec-list__item">
-                  <span class="spec-list__key">Transitions</span>
-                  <span class="spec-list__value">180ms ease-in-out</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </div>
-
-    <!-- ====================================================================
-         4. PROOF FOOTER
-         Checklist style: UI Built | Logic Working | Test Passed | Deployed
-         ==================================================================== -->
-    <footer class="proof-footer" aria-label="Release verification checklist">
-      <div class="app-container proof-footer__inner">
-        <div class="proof-footer__meta">
-          <span class="proof-footer__label">Proof Checklist</span>
-          <span class="proof-footer__summary" id="proof-summary" aria-live="polite">0 / 4 verified</span>
-        </div>
-
-        <ul class="checklist" id="proof-checklist">
-          <li class="checklist__item">
-            <label class="checkbox">
-              <input type="checkbox" class="checkbox__input" name="proof" value="ui-built">
-              <span class="checkbox__label">UI Built</span>
-            </label>
-          </li>
-          <li class="checklist__item">
-            <label class="checkbox">
-              <input type="checkbox" class="checkbox__input" name="proof" value="logic-working">
-              <span class="checkbox__label">Logic Working</span>
-            </label>
-          </li>
-          <li class="checklist__item">
-            <label class="checkbox">
-              <input type="checkbox" class="checkbox__input" name="proof" value="test-passed">
-              <span class="checkbox__label">Test Passed</span>
-            </label>
-          </li>
-          <li class="checklist__item">
-            <label class="checkbox">
-              <input type="checkbox" class="checkbox__input" name="proof" value="deployed">
-              <span class="checkbox__label">Deployed</span>
-            </label>
-          </li>
-        </ul>
-      </div>
-    </footer>
+    </main>
   </div>
 
-  <script src="scripts/design-system.js"></script>
+  <script src="scripts/router.js"></script>
 </body>
 </html>
