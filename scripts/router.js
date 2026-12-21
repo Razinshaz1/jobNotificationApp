@@ -47,18 +47,10 @@
     },
     '/digest': {
       title: 'Digest — ' + APP_NAME,
-      render: function () {
-        return (
-          '<div class="page-shell">' +
-            '<header class="page-header">' +
-              '<h1 class="page-header__title">Digest</h1>' +
-            '</header>' +
-            '<section class="state-empty" aria-label="Daily digest status">' +
-              '<h2 class="state-empty__title">Daily summary arriving soon</h2>' +
-              '<p class="state-empty__body">A calm morning briefing of precision-matched opportunities will be generated here daily at 9AM once digest delivery is enabled.</p>' +
-            '</section>' +
-          '</div>'
-        );
+      mount: function (outlet) {
+        if (window.DigestUI && typeof window.DigestUI.mountDigest === 'function') {
+          window.DigestUI.mountDigest(outlet);
+        }
       }
     },
     '/settings': {
