@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Job Notification Tracker — Built-In Test Checklist & Ship Lock
+   ==========================================================================
+   Strict design system adherence:
+   - Tokens only (zero raw hex codes)
+   - Spacing scale only: 8px, 16px, 24px, 40px, 64px
+   - Zero gradients, zero glassmorphism, zero drop shadows
+   - Uniform 4px border radius (var(--radius))
+   - Transitions: 180ms ease-in-out only
+   - Max text block width: 720px (var(--measure-text))
+   ========================================================================== */
+
+.jt-shell {
+  width: 100%;
+  max-width: var(--measure-text);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Summary card at top of /jt/07-test */
+.jt-summary {
+  background-color: var(--color-bg);
+  border: var(--border-default);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.jt-summary__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.jt-summary__count {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.jt-summary__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.jt-progress {
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.jt-progress__fill {
+  height: 100%;
+  background-color: var(--color-ink);
+  border-radius: var(--radius);
+  transition: width var(--duration-base) var(--easing),
+              background-color var(--duration-base) var(--easing);
+}
+
+.jt-progress__fill.is-complete {
+  background-color: var(--color-success);
+}
+
+/* Checklist rows */
+.jt-list-card {
+  background-color: var(--color-bg);
+  border: var(--border-default);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+}
+
+.jt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.jt-item {
+  margin: 0;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--border-default);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.jt-item:last-child {
+  border-bottom: 0;
+}
+
+.jt-item__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.jt-item__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-body);
+}
+
+/* Subtle "How to test" tooltip toggle */
+.jt-tip-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  background-color: transparent;
+  border: var(--border-default);
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  color: var(--color-ink-subtle);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-base);
+}
+
+.jt-tip-btn:hover,
+.jt-tip-btn[aria-expanded="true"] {
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+  background-color: var(--color-hover-neutral);
+}
+
+.jt-tip-panel {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-left: 2px solid var(--color-border-strong);
+  background-color: var(--color-surface-subtle);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+  max-width: var(--measure-text);
+}
+
+.jt-tip-panel[hidden] {
+  display: none;
+}
+
+/* Footer navigation bar inside /jt/07-test */
+.jt-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding-top: var(--space-1);
+}
+
+.jt-footer__meta {
+  font-size: var(--text-sm);
+  color: var(--color-ink-subtle);
+  margin: 0;
+}
+
+/* Ship lock / ready state cards on /jt/08-ship */
+.ship-card {
+  background-color: var(--color-bg);
+  border: var(--border-strong);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.ship-card--ready {
+  border-color: var(--color-success-border);
+  border-left: 3px solid var(--color-success);
+  background-color: var(--color-success-tint);
+}
+
+.ship-card--locked {
+  border-color: var(--color-warning-border);
+  border-left: 3px solid var(--color-warning);
+  background-color: var(--color-warning-tint);
+}
+
+.ship-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+  max-width: var(--measure-text);
+  margin: 0;
+}
+
+.ship-card__body {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+  max-width: var(--measure-text);
+  margin: 0;
+}
+
+.ship-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding-top: var(--space-1);
+}
+
+@media (max-width: 640px) {
+  .jt-summary,
+  .jt-list-card,
+  .ship-card {
+    padding: var(--space-2);
+  }
+
+  .jt-summary__count {
+    font-size: var(--text-xl);
+  }
+}

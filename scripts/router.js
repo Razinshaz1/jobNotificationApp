@@ -73,6 +73,22 @@
           '</div>'
         );
       }
+    },
+    '/jt/07-test': {
+      title: 'Test Checklist — ' + APP_NAME,
+      mount: function (outlet) {
+        if (window.TestChecklist && typeof window.TestChecklist.mountTestChecklist === 'function') {
+          window.TestChecklist.mountTestChecklist(outlet);
+        }
+      }
+    },
+    '/jt/08-ship': {
+      title: 'Ship — ' + APP_NAME,
+      mount: function (outlet) {
+        if (window.TestChecklist && typeof window.TestChecklist.mountShip === 'function') {
+          window.TestChecklist.mountShip(outlet);
+        }
+      }
     }
   };
 
@@ -190,6 +206,17 @@
 
   /* Event delegation handles both top nav links and in-page CTA links */
   document.addEventListener('click', function (event) {
+    var skip = event.target.closest('.skip-link');
+    if (skip) {
+      event.preventDefault();
+      var mainEl = document.getElementById('main-content');
+      if (mainEl) {
+        mainEl.setAttribute('tabindex', '-1');
+        mainEl.focus();
+      }
+      return;
+    }
+
     var link = event.target.closest('[data-route-link]');
     if (!link) return;
 
